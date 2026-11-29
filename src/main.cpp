@@ -80,9 +80,10 @@ void initialize() {
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
       
-      {"LeftB\n\nleft auton", Left_Blue},
+     {"LeftB\n\nleft auton", Left_Blue},
+     {"RightB\n\nright auton", Right_Blue}, 
+     
       {"skills\n\nskills" ,skills},
-      {"RightB\n\nright auton", Right_Blue}, 
       {"Do Nothing\n\nDo nothing", Do_Nothing},
       {"Drive\n\nDrive forward and come back", drive_example},
       {"Turn\n\nTurn 3 times.", turn_example},
