@@ -913,7 +913,7 @@ void Left_Blue(){
 pros::delay(250);
 lift.move(0);
 
-chassis.pid_drive_set(8.6_in, 127); //8.3//8/7.5//7//true//6.5//8//8.5//8.1
+chassis.pid_drive_set(8.47_in, 127); //8.3//8/7.5//7//true//6.5//8//8.5//8.1//8.6
 pros::delay(10);
 
 up.set(!up.get());
@@ -978,7 +978,7 @@ lift.move(120);
 pros::delay(300);
 lift.move(0);*/
 
-chassis.pid_drive_set(-10_in, 115); //8.3//100//true//8.1//80//8.6//9.1//100//8.8//8.5//8//10//12//12.8//13.4//13//8.7//8//7.3//12.3//10.5
+chassis.pid_drive_set(-10.5_in, 115); //8.3//100//true//8.1//80//8.6//9.1//100//8.8//8.5//8//10//12//12.8//13.4//13//8.7//8//7.3//12.3//10.5//10
 chassis.pid_wait_quick_chain();
 
 chassis.pid_turn_relative_set(-50, 115); //12//100//45//80//100//49//50//58//61//66//58//53
@@ -987,8 +987,8 @@ chassis.pid_wait_quick_chain();//chassis.pid_wait();
 chassis.pid_drive_set(5.2_in, 127, true); //8.3//80//20//3.1//10//3.7//3.5//30//4.5//100//5.8//6.3//6.7//6.4//5.8//4.8
 chassis.pid_wait(); //chassis.pid_wait_quick_chain();
 
-lift.move(-90);//127
-pros::delay(300);//100
+lift.move(-70);//127//90
+pros::delay(350);//100//300
 lift.move(0);
 
 matchload.set(true);/*(!matchload.get());
@@ -1010,7 +1010,7 @@ chassis.pid_wait_quick_chain();//chassis.pid_wait();
 chassis.pid_drive_set(-4.1_in,127); //8.3//true//6.1
 chassis.pid_wait_quick_chain();//chassis.pid_wait();
 
-chassis.pid_drive_set(9.6_in,127); //8.3//true//10.1//6.1//6.8//7.6
+chassis.pid_drive_set(8.8_in,127); //8.3//true//10.1//6.1//6.8//7.6//9.6
 chassis.pid_wait_quick_chain();//chassis.pid_wait();
 
 chassis.pid_drive_set(-6.1_in,127); //8.3//true
