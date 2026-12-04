@@ -573,43 +573,84 @@ chassis.pid_wait_quick_chain();// chassis.pid_wait_quick_chain();
 chassis.pid_turn_relative_set(-35_deg, 115);//80//60//20//110//117//110//30//120//10//135//127//7//15//20//117//100//117//110//24//35
 chassis.pid_wait();//quick chain
 
-chassis.pid_drive_set(-1_in, 100); //8.3//80//70//20//30//1//2.5//true//0.5//50//80//0.8//1.5//3//3.5//-4.2//-4
+chassis.pid_drive_set(-1.5_in, 100); //8.3//80//70//20//30//1//2.5//true//0.5//50//80//0.8//1.5//3//3.5//-4.2//-4//1
 chassis.pid_wait();// chassis.pid_wait_quick_chain();
 
-//chassis.pid_turn_relative_set(8, 127); //12//14//50//100//12//17//17//84//5//3//-20//-15//-16
+chassis.pid_turn_relative_set(-6, 127); //12//14//50//100//12//17//17//84//5//3//-20//-15//-16//-4
 //chassis.pid_wait(); 
 
 lift.move(-127);
 pros::delay(430);//400/550//400//450
 lift.move(0);
 
-chassis.pid_drive_set(4_in, 127, true); //8.3//4//2//20//5//7.2//20//30//8.2//7.7//7.1//6.5//4//2/3.3//3.7
+chassis.pid_drive_set(3.5_in, 127, true); //8.3//4//2//20//5//7.2//20//30//8.2//7.7//7.1//6.5//4//2/3.3//3.7//4//3.5//3.3
 chassis.pid_wait(); //quick chain
 
 matchload.set(false);
+pros::delay(230);//400/550//400//450
 
 lift.move(120); //127
-pros::delay(450); //50//350
+pros::delay(50); //50//350//450//550
 lift.move(0);
 
-chassis.pid_turn_relative_set(10, 100); //12//100//45//80//100//49//50/8//115
+
+chassis.pid_drive_set(-2_in, 100);//1//1.6
+chassis.pid_wait();
+
+//lift.move(120); //127
+//pros::delay(550); //50//350//450
+//lift.move(0);
+
+chassis.pid_turn_relative_set(16, 100); //12//100//45//80//100//49//50/8//115//10//12//13//14//15
 chassis.pid_wait_quick_chain();//chassis.pid_wait();
 
-/*lift.move(120); //127
+lift.move(120); //127
+pros::delay(490); //50//350//450//550
+lift.move(0);
+
+
+
+chassis.pid_drive_set(-12.6_in, 115); //8.3//100//true//8.1//80//8.6//9.1//100//8.8//8.5//8//10//12//12.8//13.4//13//8.7//8//7.3//12.3//10.5//10//11//10//11.6//12.5//13.6
+chassis.pid_wait_quick_chain();
+
+chassis.pid_turn_relative_set(53, 115); //12//100//45//80//100//49//50//58//61//66//58//53//50
+chassis.pid_wait_quick_chain();//chassis.pid_wait();
+
+chassis.pid_drive_set(4_in, 127, true); //8.3//80//20//3.1//10//3.7//3.5//30//4.5//100//5.8//6.3//6.7//6.4//5.8//4.8//5.2//4.7
+chassis.pid_wait(); //chassis.pid_wait_quick_chain();
+
+lift.move(-60);//127//90//70
+pros::delay(300);//100
+lift.move(0);
+
+matchload.set(true);
+pros::delay(100);
+
+/*chassis.pid_drive_set(-4_in, 100, true);
+chassis.pid_wait();
+
+lift.move(100); //127
+pros::delay(450); //50//350//450
+lift.move(0);
+
+//chassis.pid_turn_relative_set(-1, 127);
+
+//chassis.pid_turn_relative_set(-6_deg, 115);
+
+chassis.pid_turn_relative_set(16, 100); //12//100//45//80//100//49//50/8//115//10/12(cut out)
+chassis.pid_wait_quick_chain();//chassis.pid_wait();
+
+lift.move(120); //127
 pros::delay(350); //50
-lift.move(0);*/
-
-
-
-
-/*chassis.pid_drive_set(-2.1_in, 127); //8.3//true//80//100
+lift.move(0);
+chassis.pid_drive_set(-2.1_in, 127); //8.3//true//80//100
 chassis.pid_wait_quick_chain();
 
 lift.move(120);
 pros::delay(300);
-lift.move(0);*/
+lift.move(0);
 
-chassis.pid_drive_set(-10_in, 115); //8.3//100//true//8.1//80//8.6//9.1//100//8.8//8.5//8//10//12//12.8//13.4//13//8.7//8//7.3//12.3//10.5
+chassis.pid_drive_set(-10.8_in, 115); //8.3//100//true//8.1//80//8.6//9.1//100//8.8//8.5//8//10//12//12.8//13.4//13//8.7//8//7.3//12.3//10.5//10.5
 chassis.pid_wait_quick_chain();
 
 chassis.pid_turn_relative_set(50, 115); //12//100//45//80//100//49//50//58//61//66//58//53
@@ -625,6 +666,121 @@ lift.move(0);
 matchload.set(true);/*(!matchload.get());
 pros::delay(1);*/
 
+chassis.pid_drive_set(-16.1_in, 127); //8.3//true//9.1//11.1//14
+chassis.pid_wait(); //quick chain
+
+lift.move(-127);//127//90//70
+pros::delay(150);//100//300
+lift.move(0);
+
+
+chassis.pid_turn_relative_set(-96, 110); //12//100//45//-90//80//100
+chassis.pid_wait_quick_chain();//chassis.pid_wait();
+
+up.set(!up.get());
+pros::delay(1);
+
+chassis.pid_drive_set(14.5_in,80); //8.3//true//17.1//14.1//9.1//10.5//12.5//127//14.5
+chassis.pid_wait_quick_chain();//chassis.pid_wait(); 
+
+chassis.pid_drive_set(-4.1_in,127); //8.3//true//6.1
+chassis.pid_wait_quick_chain();//chassis.pid_wait();
+
+chassis.pid_drive_set(9.2_in,80); //8.3//true//10.1//6.1//6.8//7.6//127//9.2
+chassis.pid_wait_quick_chain();//chassis.pid_wait();
+
+chassis.pid_drive_set(-6.1_in,127); //8.3//true
+chassis.pid_wait(); 
+
+
+
+/*lift.move(127);
+pros::delay(250);
+lift.move(0);
+
+chassis.pid_drive_set(8.6_in, 127); //8.3//8/7.5//7//true//6.5//8//8.5//8.1
+pros::delay(10);
+
+up.set(!up.get());
+pros::delay(100);
+
+lift.move(-70);//127//-70//-40//-20//40//100
+pros::delay(1360);//1050//1250//1750//2000//1400//1320//1340//1500
+//lift.move(0);
+
+matchload.set(!matchload.get());
+pros::delay(400);//500//300//500
+
+lift.move(100);//127
+pros::delay(300);//250
+lift.move(0);
+
+chassis.pid_drive_set(-4.3_in, 80); //8.3//true//80//100//-3.4//-2.8//3.3//3.9//4.3//3.3//3.5//3.9
+chassis.pid_wait(); //quick chain
+
+chassis.pid_turn_set(-72_deg, 80);//80//75//60//80//100//68//70
+chassis.pid_wait_quick_chain();
+
+chassis.pid_drive_set(2.6_in, 70, true); //8.3//80//70//20//2//1.5//20//2.3//2.5//2.3//2.035//2.35//3.2//25//4.1//2.5//2.05//1.8//2.3//2.5//2.2
+chassis.pid_wait_quick_chain();// chassis.pid_wait_quick_chain();
+
+chassis.pid_turn_relative_set(-35_deg, 115);//80//60//20//110//117//110//30//120//10//135//127//7//15//20//117//100//117//110//24//35
+chassis.pid_wait();//quick chain
+
+chassis.pid_drive_set(-2.2_in, 100); //8.3//80//70//20//30//1//2.5//true//0.5//50//80//0.8//1.5//3//3.5//-4.2//-4/1
+chassis.pid_wait();// chassis.pid_wait_quick_chain();
+
+chassis.pid_turn_relative_set(-4.6, 127); //12//14//50//100//12//17//17//84//5//3//-20//-15//-16/-4
+//chassis.pid_wait(); 
+
+lift.move(-127);
+pros::delay(470);//400/550//400//450//430//450
+lift.move(0);
+
+chassis.pid_drive_set(5_in, 127, true); //8.3//4//2//20//5//7.2//20//30//8.2//7.7//7.1//6.5//4//2/3.3//3.7
+chassis.pid_wait(); //quick chain
+
+matchload.set(false);
+pros::delay(300);//250
+chassis.pid_turn_relative_set(-2.6, 127);//1.6
+
+lift.move(120); //127
+pros::delay(530); //50//350//450
+lift.move(0);
+
+chassis.pid_turn_relative_set(14, 100); //12//100//45//80//100//49//50/8//115//10//13
+chassis.pid_wait_quick_chain();//chassis.pid_wait();
+
+/*lift.move(120); //127
+pros::delay(350); //50
+lift.move(0);
+
+
+
+
+/*chassis.pid_drive_set(-2.1_in, 127); //8.3//true//80//100
+chassis.pid_wait_quick_chain();
+
+lift.move(120);
+pros::delay(300);
+lift.move(0);
+
+chassis.pid_drive_set(-10_in, 115); //8.3//100//true//8.1//80//8.6//9.1//100//8.8//8.5//8//10//12//12.8//13.4//13//8.7//8//7.3//12.3//10.5//10//11.5
+chassis.pid_wait_quick_chain();
+
+chassis.pid_turn_relative_set(53, 115); //12//100//45//80//100//49//50//58//61//66//58//53//50
+chassis.pid_wait_quick_chain();//chassis.pid_wait();
+
+chassis.pid_drive_set(5.2_in, 127, true); //8.3//80//20//3.1//10//3.7//3.5//30//4.5//100//5.8//6.3//6.7//6.4//5.8//4.8
+chassis.pid_wait(); //chassis.pid_wait_quick_chain();
+
+lift.move(-90);//127
+pros::delay(300);//100
+lift.move(0);
+
+matchload.set(true);/*(!matchload.get());
+pros::delay(1);
+
 chassis.pid_drive_set(-11.1_in, 127); //8.3//true//9.1
 chassis.pid_wait(); //quick chain
 
@@ -634,14 +790,14 @@ chassis.pid_wait_quick_chain();//chassis.pid_wait();
 up.set(!up.get());
 pros::delay(1);
 
-chassis.pid_drive_set(13.5_in,127); //8.3//true//17.1//14.1//9.1//10.5//12.5
+chassis.pid_drive_set(13.5_in,80); //8.3//true//17.1//14.1//9.1//10.5//12.5//127
 chassis.pid_wait_quick_chain();//chassis.pid_wait(); 
 
 
 chassis.pid_drive_set(-4.1_in,127); //8.3//true//6.1
 chassis.pid_wait_quick_chain();//chassis.pid_wait();
 
-chassis.pid_drive_set(9.6_in,127); //8.3//true//10.1//6.1//6.8//7.6
+chassis.pid_drive_set(9.6_in,80); //8.3//true//10.1//6.1//6.8//7.6/./127
 chassis.pid_wait_quick_chain();//chassis.pid_wait();
 
 chassis.pid_drive_set(-6.1_in,127); //8.3//true
@@ -909,11 +1065,11 @@ chassis.pid_turn_set(180_deg, 127);
 }
 
 void Left_Blue(){
- lift.move(127);
+lift.move(127);
 pros::delay(250);
 lift.move(0);
 
-chassis.pid_drive_set(8.47_in, 127); //8.3//8/7.5//7//true//6.5//8//8.5//8.1//8.6
+chassis.pid_drive_set(8_in, 127); //8.3//8/7.5//7//true//6.5//8//8.5//8.1//8.6//8.47
 pros::delay(10);
 
 up.set(!up.get());
@@ -930,7 +1086,7 @@ lift.move(100);//127
 pros::delay(300);//250
 lift.move(0);
 
-chassis.pid_drive_set(-3.9_in, 80); //8.3//true//80//100//-3.4//-2.8//3.3
+chassis.pid_drive_set(-3.9_in, 80); //8.3//true//80//100//-3.4//-2.8//3.3//3.9
 chassis.pid_wait(); //quick chain
 
 chassis.pid_turn_set(72_deg, 80);//80//75//60//80//100//68//70
@@ -939,23 +1095,29 @@ chassis.pid_wait_quick_chain();
 chassis.pid_drive_set(2.5_in, 70, true); //8.3//80//70//20//2//1.5//20//2.3//2.5//2.3//2.035//2.35//3.2//25//4.1//2.5//2.05//1.8//2.3
 chassis.pid_wait_quick_chain();// chassis.pid_wait_quick_chain();
 
-chassis.pid_turn_relative_set(35_deg, 115);//80//60//20//110//117//110//30//120//10//135//127//7//15//20//117//100//117//110//24//35
+chassis.pid_turn_relative_set(36.5_deg, 115);//80//60//20//110//117//110//30//120//10//135//127//7//15//20//117//100//117//110//24//35//32.5
 chassis.pid_wait();//quick chain
 
-chassis.pid_drive_set(-1_in, 100); //8.3//80//70//20//30//1//2.5//true//0.5//50//80//0.8//1.5//3//3.5//-4.2//-4
+chassis.pid_drive_set(-1.6_in, 100); //8.3//80//70//20//30//1//2.5//true//0.5//50//80//0.8//1.5//3//3.5//-4.2//-4//1
 chassis.pid_wait();// chassis.pid_wait_quick_chain();
 
-//chassis.pid_turn_relative_set(8, 127); //12//14//50//100//12//17//17//84//5//3//-20//-15//-16
+chassis.pid_turn_relative_set(4, 127); //12//14//50//100//12//17//17//84//5//3//-20//-15//-16
 //chassis.pid_wait(); 
 
 lift.move(-127);
-pros::delay(430);//400/550//400//450
+pros::delay(440);//400/550//400//450//430
 lift.move(0);
 
-chassis.pid_drive_set(4_in, 127, true); //8.3//4//2//20//5//7.2//20//30//8.2//7.7//7.1//6.5//4//2/3.3//3.7
+chassis.pid_drive_set(4.8_in, 127, true); //8.3//4//2//20//5//7.2//20//30//8.2//7.7//7.1//6.5//4//2/3.3//3.7//4//4.5
 chassis.pid_wait(); //quick chain
 
 matchload.set(false);
+
+
+pros::delay(240);
+
+chassis.pid_drive_set(-0.8_in, 100); //8.3//80//70//20//30//1//2.5//true//0.5//50//80//0.8//1.5//3//3.5//-4.2//-4//1
+chassis.pid_wait();// chassis.pid_wait_quick_chain();
 
 lift.move(120); //127
 pros::delay(450); //50//350
@@ -978,17 +1140,17 @@ lift.move(120);
 pros::delay(300);
 lift.move(0);*/
 
-chassis.pid_drive_set(-10.5_in, 115); //8.3//100//true//8.1//80//8.6//9.1//100//8.8//8.5//8//10//12//12.8//13.4//13//8.7//8//7.3//12.3//10.5//10
+chassis.pid_drive_set(-11_in, 115); //8.3//100//true//8.1//80//8.6//9.1//100//8.8//8.5//8//10//12//12.8//13.4//13//8.7//8//7.3//12.3//10.5//10//10.5
 chassis.pid_wait_quick_chain();
 
-chassis.pid_turn_relative_set(-50, 115); //12//100//45//80//100//49//50//58//61//66//58//53
+chassis.pid_turn_relative_set(-53, 115); //12//100//45//80//100//49//50//58//61//66//58//53//50
 chassis.pid_wait_quick_chain();//chassis.pid_wait();
 
 chassis.pid_drive_set(5.2_in, 127, true); //8.3//80//20//3.1//10//3.7//3.5//30//4.5//100//5.8//6.3//6.7//6.4//5.8//4.8
 chassis.pid_wait(); //chassis.pid_wait_quick_chain();
 
 lift.move(-70);//127//90
-pros::delay(350);//100//300
+pros::delay(420);//100//300//350//
 lift.move(0);
 
 matchload.set(true);/*(!matchload.get());
@@ -1003,14 +1165,18 @@ chassis.pid_wait_quick_chain();//chassis.pid_wait();
 up.set(!up.get());
 pros::delay(1);
 
-chassis.pid_drive_set(13.5_in,127); //8.3//true//17.1//14.1//9.1//10.5//12.5
+lift.move(-70);//127//90
+pros::delay(250);//100//300//350//350
+lift.move(0);
+
+chassis.pid_drive_set(13.5_in,80); //8.3//true//17.1//14.1//9.1//10.5//12.5//127//100
 chassis.pid_wait_quick_chain();//chassis.pid_wait(); 
 
 
 chassis.pid_drive_set(-4.1_in,127); //8.3//true//6.1
 chassis.pid_wait_quick_chain();//chassis.pid_wait();
 
-chassis.pid_drive_set(8.8_in,127); //8.3//true//10.1//6.1//6.8//7.6//9.6
+chassis.pid_drive_set(7.2_in,80); //8.3//true//10.1//6.1//6.8//7.6//9.6//127//8.8//8.2
 chassis.pid_wait_quick_chain();//chassis.pid_wait();
 
 chassis.pid_drive_set(-6.1_in,127); //8.3//true
@@ -1267,620 +1433,277 @@ chassis.pid_wait();
 
   void skills(){
 
-  intake.move(-127);
-  pros::delay(1000);
-  intake.move(0);
+lift.move(127);
+pros::delay(280);
+lift.move(0);
 
-chassis.pid_drive_set(7.3_in, 127, true); 
-  chassis.pid_wait_quick_chain();
+up.set(!up.get());
+pros::delay(100);
 
-chassis.pid_turn_set(180_deg, 127);
-  chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(15_in,127); //127//9.1//10.1//13.1//14.1//13.7//14.4
+chassis.pid_wait();
 
-  chassis.pid_drive_set(4.3_in, 120, true); 
-  chassis.pid_wait_quick_chain();
+chassis.pid_turn_set(90_deg, 80); //90
+chassis.pid_wait();
 
-  lift.move(300);//-60//-40
-  pros::delay(650);//600//650//700
-  lift.move(0);
+chassis.pid_drive_set(7.7_in,100); //100//6.1//8.1
+chassis.pid_wait();
 
-  chassis.pid_drive_set(9.3_in, 70, true); 
-  chassis.pid_wait_quick_chain();
+/*lift.move(-100);//127//90
+pros::delay(800);//250//350//500//600//350//400//1400*/
 
-  chassis.pid_drive_set(-7.3_in, 100, true); 
-  chassis.pid_wait_quick_chain();
+lift.move(-70);//127//-70//-40//-20//40//100
+pros::delay(1300);
+matchload.set(true);
+pros::delay(200);
+//pros::delay(200);//150
 
-  chassis.pid_turn_set(180_deg, 127);
-  chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(-6.1_in,100); //127
+chassis.pid_wait();
 
-  chassis.pid_drive_set(15.3_in, 127, true); 
-  chassis.pid_wait_quick_chain();
+//lift.move(-90);//127//90
+//pros::delay(200);//250//350//500//200
+//lift.move(0);
 
-  chassis.pid_drive_set(-4_in, 70, true); 
-  chassis.pid_wait_quick_chain();
+chassis.pid_turn_set(0_deg, 80); //100
+chassis.pid_wait_quick_chain();
 
-  lift.move(-80);//-60//-40
-  pros::delay(160);//600//650//700
-  lift.move(0);
+/*lift.move(-127);
+pros::delay(350);*/
 
-  up.set(!up.get());
-  pros::delay(500);
 
-  chassis.pid_drive_set(-8.5_in, 70, true); 
-  chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(-10_in,100);//6.1//8.1//11.1//10.6//10//100//-9.5 //change//11.5
+chassis.pid_wait();
 
+lift.move(-127);
+pros::delay(350);//50//250//350//450
 
-  chassis.pid_turn_set(90_deg, 50);
-  chassis.pid_wait_quick_chain();
+chassis.pid_turn_set(-90_deg, 80); //100
+chassis.pid_wait(); //quick chain
 
-  chassis.pid_drive_set(15_in, 80, true); 
-  chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(23.5_in, 80, true);//20.5
+chassis.pid_wait_until(12_in);
+chassis.pid_speed_max_set(20);  // After driving 6 inches at 30 speed, the robot will go the remaining distance at DRIVE_SPEED
+chassis.pid_wait();
 
-  lift.move(-60);//-60//-40
-  pros::delay(1000);//600//650//700
-  lift.move(0);
+matchload.set(false);
+pros::delay(150); //250
 
-   matchload.set(!matchload.get());
-  pros::delay(500);
-  chassis.pid_drive_set(-8_in, 70, true); 
-  chassis.pid_wait_quick_chain();
-  chassis.pid_turn_set(0_deg, 50);
-  chassis.pid_wait_quick_chain();
+lift.move(100);
+pros::delay(102);//60//70//80//92
+lift.move(0);
 
-  chassis.pid_drive_set(17_in, 70, true); 
-  chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(-6_in,100); //127
+chassis.pid_wait();
 
-  
+/*chassis.pid_drive_set(6_in,100); //127
+chassis.pid_wait_quick_chain();
 
+chassis.pid_drive_set(10.5_in,80);//10//100//9.5//90
+chassis.pid_wait();
 
-/*
-  chassis.pid_turn_relative_set(-130, 70);
-  chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(4_in,20);//40
+chassis.pid_wait();
 
-  chassis.pid_drive_set(8_in, 127, true); 
-  chassis.pid_wait_quick_chain();
+matchload.set(false);
+pros::delay(250);
 
-  matchload.set(!matchload.get());
-  pros::delay(500);
+lift.move(100);
+pros::delay(102);//60//70//80//92
+lift.move(0);
 
-  chassis.pid_drive_set(-6.5_in, 127, true); 
-  chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(-6_in,100); //127
+chassis.pid_wait_quick_chain();*/
 
-  chassis.pid_turn_relative_set(-30, 70);
-  chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(-10_in,100);
+chassis.pid_wait();
 
-  chassis.pid_drive_set(11.3_in, 127, true); 
-  chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(-4_in,40);
+chassis.pid_wait();
 
-  matchload.set(!matchload.get());
-  pros::delay(500);
+chassis.pid_turn_set(0_deg, 100);
+chassis.pid_wait_quick_chain();
 
- chassis.pid_drive_set(-6.5_in, 127, true); 
-  chassis.pid_wait_quick_chain();
+lift.move(127);
+pros::delay(380);//380//380//450//550//950//750//950
+lift.move(0);
 
-  chassis.pid_turn_relative_set(-130, 70);
-  chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(7_in,100);//7.1//7.6//127//8.1
+chassis.pid_wait_quick_chain();
 
-  lift.move(20);//-60//-40
-  pros::delay(740);//600//650//700
-  lift.move(0);
+chassis.pid_turn_set(90_deg, 80); //100
+chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(7.5_in,100);//6.1//127//5.95//6.5
+chassis.pid_wait();
 
-  chassis.pid_drive_set(-6.5_in, 127, true); 
-  chassis.pid_wait_quick_chain();
+lift.move(-70);//127//80
+pros::delay(300);//250
+lift.move(0);
 
-   lift.move(-20);//-60//-40
-  pros::delay(740);//600//650//700
-  lift.move(0);
+matchload.set(true);
 
-  matchload.set(!matchload.get());
-  pros::delay(500);
+//second cycle
 
-  end of new skills */
+chassis.pid_drive_set(-2_in,90);//127
+chassis.pid_wait_quick_chain();
 
+lift.move(-127);
+pros::delay(250);//150//200
+lift.move(0);
 
+chassis.pid_drive_set(-4_in,100); //127
+chassis.pid_wait_quick_chain();
 
+//lift.move(-90);//127//90
+//pros::delay(200);//250//350//500//200
+//lift.move(0);
 
+chassis.pid_turn_set(0_deg, 80); //100
+chassis.pid_wait_quick_chain();
 
+lift.move(-127);
+pros::delay(341);//350
 
-/*lift.move(127);
-  pros::delay(600);
 
- /* lift.move(-100);
-  pros::delay(580);
-  
-  lift.move(127);
-  pros::delay(600);
-  
-  lift.move(-10); //ratio 2/5 move fist then delay
-  pros::delay(850);
+chassis.pid_drive_set(-9.6_in,100);//6.1//8.1//11.1//10.7//9.7//127//9.1//10.1//10.6
+chassis.pid_wait();
 
-  chassis.pid_drive_set(-7.3_in, 127, true); //7.6, //7.8, //8.5, //9 //10 //50//10.5//70//-10//50sp//-10.5//8//6//=6.5//-7.3//-7.6//-8//7.6
-  chassis.pid_wait_quick_chain();
+chassis.pid_turn_set(-90_deg, 80); //100
+chassis.pid_wait_quick_chain();
 
-  chassis.pid_turn_set(-90, 127); //50sp
-  chassis.pid_wait();
-  
-  lift.move(150);//110
-  pros::delay(180);//200//170
-  lift.move(0);
+/*chassis.pid_drive_set(6_in,100); //127
+chassis.pid_wait_quick_chain();
 
-  pros::delay(100);
+chassis.pid_drive_set(10_in,100);
+chassis.pid_wait();
 
-  clawturn.move(-75);//-64//-61
-  pros::delay(100);//110//100//90//104//102
-  clawturn.move(0);
+chassis.pid_drive_set(4_in,40);
+chassis.pid_wait();*/
 
-  clawlift.move(-127); // makes claw go down parallel to the ground
-  pros::delay(99);//88
-  clawlift.move(0);
+chassis.pid_drive_set(21_in, 80, true);//20.5//23.5//22
+chassis.pid_wait_until(12_in);
+chassis.pid_speed_max_set(20);  // After driving 6 inches at 30 speed, the robot will go the remaining distance at DRIVE_SPEED
+chassis.pid_wait();
 
-  chassis.pid_drive_set(14.4_in, 127, true); //12.5 //inch ////8//14//13//12//50sp//12.5//12.8//12//12.8//13.6//15//15.5//16//13.2//13.4//14.4
-  chassis.pid_wait();
+matchload.set(false);
+pros::delay(250);
 
-  lift.move(-50);//110//100//80
-  pros::delay(570);//200//230//255//355//325//300
-  lift.move(0);
-   pros::delay(100); 
+lift.move(100);
+pros::delay(72);//60//65
+lift.move(0);
 
+chassis.pid_drive_set(-6_in,100); //127
+chassis.pid_wait_quick_chain();
 
-  
-  matchload.set(!matchload.get());
-  pros::delay(300); 
+chassis.pid_drive_set(-10_in,100);
+chassis.pid_wait();
 
-  pros::delay(100);
+chassis.pid_drive_set(-4_in,40);
+chassis.pid_wait();
 
-  chassis.pid_drive_set(-12.3_in, 50, true); //12 //10in//-12in
-  chassis.pid_wait_quick_chain();
+chassis.pid_turn_set(0_deg, 80); //100
+chassis.pid_wait_quick_chain();
 
-  chassis.pid_turn_relative_set(65, 50); //55//60
-  chassis.pid_wait(); 
-  
-  chassis.pid_drive_set(6.5_in, 80, true);//50//10in//5in, //5.5
-  chassis.pid_wait();
 
-  pros::delay(100);
-//not here before bottom two commands
-  chassis.pid_turn_relative_set(-26, 50); //33 degrees//-28
-  chassis.pid_wait(); 
 
-  chassis.pid_drive_set(9.6_in, 80, true);//50//10in//9in//9.3
-  chassis.pid_wait();
+chassis.pid_drive_set(7_in,100);//7.1//7.6//100//8.6//8.3//7.5
+chassis.pid_wait_quick_chain();
 
-  pros::delay(100);
+chassis.pid_turn_set(90_deg, 80); //100
+chassis.pid_wait_quick_chain();
 
+lift.move(127);
+pros::delay(530);//380//380//70//500//900//1500//500
+lift.move(0);
+chassis.pid_drive_set(7.7_in,100); //127//6.1
+chassis.pid_wait();
 
- // going for yellow pin standing closet to the match load
- // right or left side for auton is shown by facing the opposite color diagnal from the match load and right of you is right side etc
-  chassis.pid_turn_relative_set(-40, 50); //turn to drive straight between goal and wall//42 degrees//-38
-  chassis.pid_wait_quick_chain();
+lift.move(-70);//127//90
+pros::delay(350);//250//300
+lift.move(0);
 
-  pros::delay(100);
+matchload.set(true);
 
-  chassis.pid_drive_set(20_in, 100, true);//70
-  chassis.pid_wait_quick_chain();
+//third cycle
 
-  pros::delay(200);
+chassis.pid_drive_set(-2_in,90);//127
+chassis.pid_wait_quick_chain();
 
-  chassis.pid_turn_relative_set(-34, 70); // turn to face standing pin //27 degrees, //34//-37//-32//-30//28//-31
-  chassis.pid_wait();
+lift.move(-127);
+pros::delay(200);//150
+lift.move(0);
 
-  pros::delay(100);
-  
-  /*chassis.pid_drive_set(14_in, 70, true);
-  chassis.pid_wait();
+chassis.pid_drive_set(-4_in,100); //127
+chassis.pid_wait_quick_chain();
 
-  pros::delay(100);
-  
-  /*chassis.pid_drive_set(14_in, 70, true);
-  chassis.pid_wait();
-  lift.move(-50);//110//100//80
-  pros::delay(200);//200//230//255//355//325//300
-  lift.move(0);
-   pros::delay(100); 
+//lift.move(-90);//127//90
+//pros::delay(200);//250//350//500//200
+//lift.move(0);
 
-   
+chassis.pid_turn_set(0_deg, 80); //100
+chassis.pid_wait_quick_chain();
 
-  chassis.pid_drive_set(4.1_in, 127, true);//12in//70sp//60sp//10.1//9.2//9//8.5//8//7//6.5//5.7//40sp//6in //40sp//3in//3.3//3.5//3.9//4.1
-  chassis.pid_wait_until(11_in);
-  chassis.pid_speed_max_set(30);  // After driving blank inches at blank speed, the robot will go the remaining distance at DRIVE_SPEED
-  chassis.pid_wait();
+lift.move(-127);
+pros::delay(341);//350
 
-  chassis.pid_drive_set(4.5_in, 100, true);//12in//70sp//60sp//10.1//9.2//9//8.5//8//7//6.5//5.7//40sp//6in //40sp//3in//50//4.1//4.3//4.6//4.4//4.5
-  chassis.pid_wait_until(11_in);
-  chassis.pid_speed_max_set(30);  // After driving blank inches at blank speed, the robot will go the remaining distance at DRIVE_SPEED
-  chassis.pid_wait();
 
+chassis.pid_drive_set(-9.6_in,100);//6.1//8.1//11.1//10.7//9.7//127//9.1//10.1//10.6
+chassis.pid_wait();
 
-  matchload.set(!matchload.get());
-  pros::delay(100);
+chassis.pid_turn_set(-90_deg, 80); //100
+chassis.pid_wait_quick_chain();
 
-  clawlift.move(70); 
-  pros::delay(220);
-  clawlift.move(0);
+/*chassis.pid_drive_set(6_in,100); //127
+chassis.pid_wait_quick_chain();
 
-  pros::delay(200);
+chassis.pid_drive_set(10_in,100);
+chassis.pid_wait();
 
-  lift.move(270);
-  pros::delay(600);
-  lift.move(0);
-  //clawlift.move(0);
-  
-  //chassis.pid_drive_set(2_in, 70, true);
-  //chassis.pid_wait();
-
-  //pros::delay(100);
-
-  chassis.pid_turn_relative_set(-130, 70); //turn to score//-130//-125//-132//-138//130//-135//-148
-  chassis.pid_wait_quick_chain();
-
-  chassis.pid_drive_set(4.2_in, 100, true); //drive forward a bit to score//5//4.6 //5.4//5//3//3.8//4.8//70
-  chassis.pid_wait();
-  
-  lift.move(-20);//-60//-40
-  pros::delay(740);//600//650//700
-  lift.move(0);
-  //clawlift.move(-40); //adjust once replace wiring 
-  //pros::delay(50);
-  //clawlift.move(0);
-
-  matchload.set(!matchload.get());
-  pros::delay(500);
-
-  chassis.pid_drive_set(-20_in, 120, true); //drive back from goal//-18//-20//-20.5//21.5//22.5//24.5//19
-  chassis.pid_wait();
-
-  lift.move(-60);//-60//-40
-  pros::delay(100);//600//650//700
-  lift.move(0);
-  chassis.pid_turn_set(137_deg, 127);//135
-  chassis.pid_wait_quick_chain();
-   
-clawlift.move(127); // makes claw go down parallel to the ground
-  pros::delay(70);//88
-  clawlift.move(0);
-
-
-  chassis.pid_drive_set(29_in, 100, true); //drive back from goal//-18//-20//-20.5//21.5//22.5//24.5
-  chassis.pid_wait();
-   chassis.pid_drive_set(4_in, 50, true); //drive back from goal//-18//-20//-20.5//21.5//22.5//24.5
-  chassis.pid_wait();
- matchload.set(!matchload.get());
-  pros::delay(500);
-  lift.move(127);//-60//-40
-  pros::delay(1040);//600//650//700
-  lift.move(0);
-
-  chassis.pid_drive_set(-25_in, 90, true); //drive back from goal//-18//-20//-20.5//21.5//22.5//24.5//27//26
-  chassis.pid_wait();
-
-  chassis.pid_turn_set(90_deg, 127);
-  chassis.pid_wait_quick_chain();
-
-  clawlift.move(127); // makes claw go down parallel to the ground
-  pros::delay(140);//88
-  clawlift.move(0);
-
-  chassis.pid_drive_set(10.5_in, 90, true); //drive back from goal//-18//-20//-20.5//21.5//22.5//24.5//10
-  chassis.pid_wait();
-
-  lift.move(-20);//-60//-40
-  pros::delay(2000);//600//650//800
-  lift.move(0);
-  matchload.set(!matchload.get());
-  pros::delay(500);
-
-  chassis.pid_drive_set(-19_in, 120, true); //drive back from goal//-18//-20//-20.5//21.5//22.5//24.5
-  chassis.pid_wait();
-
-
- 
- clawlift.move(70); 
-  pros::delay(120);
-  clawlift.move(0);
-
-  chassis.pid_turn_set(55_deg, 127);
-  chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(-8_in, 127, true); //drive back from matchload////8in2//-7
-  chassis.pid_wait();
-  chassis.pid_turn_set(0_deg, 127);//parallel to the wall//0_deg
-  chassis.pid_wait_quick_chain();
-  
-
-  chassis.pid_drive_set(13_in, 127, true); //drive forward to matchload//
-  chassis.pid_wait();
-  
-  chassis.pid_drive_set(-8_in, 127, true);//drive back from matchload//
-  chassis.pid_wait();
-  matchload.set(!matchload.get());
-  pros::delay(500);
-  
-  lift.move(-270);//-60//-40
-  pros::delay(100);//600//650
-  lift.move(0);
-   clawlift.move(70); 
-  pros::delay(120);
-  clawlift.move(0);
-  chassis.pid_drive_set(16_in, 100, true); //drive forward to matchload//
-  chassis.pid_wait();
-  chassis.pid_drive_set(-12_in, 127, true);//drive back from matchload//
-  chassis.pid_wait();
-  chassis.pid_drive_set(12_in, 127, true); //drive forward to matchload//
-  chassis.pid_wait();
-   chassis.pid_drive_set(5_in, 127, true); //drive forward to matchload//
-  chassis.pid_wait();
-  lift.move(270);//-60//-40
-  pros::delay(100);//600//650
-  lift.move(0);
-  chassis.pid_drive_set(-2_in, 127, true);//drive back from matchload//
-  chassis.pid_wait();
-
-  lift.move(80);//-60//-40
-  pros::delay(100);//600//650
-  lift.move(0);
-   chassis.pid_drive_set(-9.5_in, 127, true);//drive back from matchload//
-  chassis.pid_wait();
-
-  
-
-
-  chassis.pid_turn_set(90_deg, 127);
-  chassis.pid_wait_quick_chain();
-
-  lift.move(80);//-60//-40
-  pros::delay(1200);//600//650
-  lift.move(0);
-
-   chassis.pid_drive_set(23_in, 127, true); //drive back from matchload//8/16
-  chassis.pid_wait();
-
-  lift.move(-80);//-60//-40
-  pros::delay(200);//600//650
-  lift.move(0);
-  matchload.set(!matchload.get());
-  pros::delay(500);
-
-  //origin 
-  
-  chassis.pid_drive_set(-19_in, 120, true); //drive back from goal//-18//-20//-20.5//21.5//22.5//24.5
-  chassis.pid_wait();
-
-  lift.move(-80);//-60//-40
-  pros::delay(2000);//600//650//800
-  lift.move(0);
-
- 
- clawlift.move(70); 
-  pros::delay(120);
-  clawlift.move(0);
-
-  chassis.pid_turn_set(55_deg, 127);
-  chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(-7_in, 127, true); //drive back from matchload////8in2
-  chassis.pid_wait();
-  chassis.pid_turn_set(-6_deg, 127);//parallel to the wall//0_deg
-  chassis.pid_wait_quick_chain();
-  
-
-  chassis.pid_drive_set(13_in, 127, true); //drive forward to matchload//
-  chassis.pid_wait();
-  
-  chassis.pid_drive_set(-12_in, 127, true);//drive back from matchload//
-  chassis.pid_wait();
-  matchload.set(!matchload.get());
-  pros::delay(100);
-  
-  lift.move(-270);//-60//-40
-  pros::delay(100);//600//650
-  lift.move(0);
-   clawlift.move(70); 
-  pros::delay(120);
-  clawlift.move(0);
-   chassis.pid_turn_set(4_deg, 127);//parallel to the wall//0_deg
-  chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(16_in, 127, true); //drive forward to matchload//
-  chassis.pid_wait();
-  chassis.pid_drive_set(-2_in, 127, true);//drive back from matchload//
-  chassis.pid_wait();
-
-  lift.move(80);//-60//-40
-  pros::delay(200);//600//650
-  lift.move(0);
-   chassis.pid_drive_set(-9.5_in, 127, true);//drive back from matchload//
-  chassis.pid_wait();
-
-  
-
-
-  chassis.pid_turn_set(90_deg, 127);
-  chassis.pid_wait_quick_chain();
-
-  lift.move(80);//-60//-40
-  pros::delay(1500);//600//650
-  lift.move(0);
-
-  clawlift.move(70); 
-  pros::delay(500);
-  clawlift.move(0);
-
-   chassis.pid_drive_set(23_in, 127, true); //drive back from matchload//8/16
-  chassis.pid_wait();
-
-  lift.move(-80);//-60//-40
-  pros::delay(300);//600//650
-  lift.move(0);
-  matchload.set(!matchload.get());
-  pros::delay(500);
-
-  //next
-chassis.pid_drive_set(-19_in, 120, true); //drive back from goal//-18//-20//-20.5//21.5//22.5//24.5
-  chassis.pid_wait();
-
-  lift.move(-80);//-60//-40
-  pros::delay(2000);//600//650//800
-  lift.move(0);
-
- 
- clawlift.move(70); 
-  pros::delay(120);
-  clawlift.move(0);
-
-  chassis.pid_turn_set(55_deg, 127);
-  chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(-7_in, 127, true); //drive back from matchload////8in2
-  chassis.pid_wait();
-  chassis.pid_turn_set(-6_deg, 127);//parallel to the wall//0_deg
-  chassis.pid_wait_quick_chain();
-  
-
-  chassis.pid_drive_set(13_in, 127, true); //drive forward to matchload//
-  chassis.pid_wait();
-  
-  chassis.pid_drive_set(-12_in, 127, true);//drive back from matchload//
-  chassis.pid_wait();
-  matchload.set(!matchload.get());
-  pros::delay(500);
-  
-  lift.move(-270);//-60//-40
-  pros::delay(100);//600//650
-  lift.move(0);
-   clawlift.move(70); 
-  pros::delay(120);
-  clawlift.move(0);
-   chassis.pid_turn_set(0_deg, 127);//parallel to the wall//0_deg
-  chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(16_in, 127, true); //drive forward to matchload//
-  chassis.pid_wait();
-  chassis.pid_drive_set(-2_in, 127, true);//drive back from matchload//
-  chassis.pid_wait();
-
-  lift.move(80);//-60//-40
-  pros::delay(200);//600//650
-  lift.move(0);
-   chassis.pid_drive_set(-9.5_in, 127, true);//drive back from matchload//
-  chassis.pid_wait();
-
-  
-
-
-  chassis.pid_turn_set(90_deg, 127);
-  chassis.pid_wait_quick_chain();
-
-  lift.move(80);//-60//-40
-  pros::delay(1500);//600//650
-  lift.move(0);
-
-   chassis.pid_drive_set(12_in, 127, true); //drive back from matchload//8/16
-  chassis.pid_wait();
-
-  lift.move(-80);//-60//-40
-  pros::delay(200);//600//650
-  lift.move(0);
-  matchload.set(!matchload.get());
-  pros::delay(500);
-  
-  chassis.pid_drive_set(-7_in, 127, true); //drive back from matchload////8in2
-  chassis.pid_wait();
-  chassis.pid_turn_set(78_deg, 127);
-  chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(20_in, 127, true); //drive back from matchload////8in2
-  chassis.pid_wait();
-
-
-
-
-//end of skills
-
-
-
-  /*chassis.pid_drive_set(15_in, 127, true); //drive back from goal//
-  chassis.pid_wait();
-  chassis.pid_drive_set(8_in, 127, true); //drive back from matchload//
-  chassis.pid_wait();
-
-  lift.move(-80);//-60//-40
-  pros::delay(500);//600//650
-  lift.move(0);
-
-  chassis.pid_drive_s
-  
-  clawlift.move(0);
-  chassis.pid_drive_set(15_in, 127, true); //drive back from goal//
-  chassis.pid_wait();
-   chassis.pid_drive_set(-9_in, 127, true); //drive back from matchload//
-   chassis.pid_wait();*/
-
-
-
-
-  
-  /*chassis.pid_drive_set(-24_in, 70, true); //drive forward a bit to score//5//4.6
-  chassis.pid_wait();
-  matchload.set(!matchload.get());
-  pros::delay(100);
-
-  chassis.pid_turn_relative_set(-60, 70); //turn to score//-130//-125//-132//-138//130//-135//-90//97
-  chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(-4_in, 70, true); //drive forward a bit to score//5//4.6//6in
-  chassis.pid_wait();
-  chassis.pid_turn_relative_set(-35, 70); //turn to score//-130//-125//-132//-138//130//-135//-90//97
-  chassis.pid_wait_quick_chain();
-  chassis.pid_drive_set(16_in, 70, true); //drive forward a bit to score//5//4.6
-  chassis.pid_wait();
-  chassis.pid_drive_set(-8_in, 70, true); //drive forward a bit to score//5//4.6
-  chassis.pid_wait();
-  chassis.pid_drive_set(9_in, 70, true); //drive forward a bit to score//5//4.6
-  chassis.pid_wait();
-  
-
-
-  chassis.pid_drive_set(-8_in, 70, true); //drive forward a bit to score
-  chassis.pid_wait();
-
-chassis.pid_turn_relative_set(90, 70); //turn to score
-  chassis.pid_wait_quick_chain();*/
-
-
-  /*chassis.pid_drive_set(6_in, 110, true);
-  chassis.pid_wait_until(4_in);
-  chassis.pid_speed_max_set(70);  // After driving 6 inches at 30 speed, the robot will go the remaining distance at DRIVE_SPEED
-  chassis.pid_wait();
-
-  matchload.set(!matchload.get());
-  
-  
-  /*set_lift_position(45,100);//starting point is full down if lift goes down change line negative so on and so forth may no be at exact hight (sensitive material)
-  set_lift_position(-45,100);
-  set_lift_position(45,100);
-  set_lift_position(-45,100);
-  set_clawlift_position(-45,100);
-
-  chassis.pid_drive_set(-24_in, 110);//measured 
-  chassis.pid_wait();
-
-  chassis.pid_turn_set(-90,90);//if turns wrong way change to positive
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(8_in, 110);//not measured dont change without lucas diaz 
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(-3_in, 110);//measured 
-  chassis.pid_wait();
-
-  chassis.pid_turn_set(45,90);//if turns wrong way change to negative
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(10_in, 110);//not measured dont change without lucas diaz 
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(-4_in, 110);//not measured dont change without lucas diaz 
-  chassis.pid_wait();
-
-  chassis.pid_turn_set(-35,90);//if turns wrong way change to positive
-  chassis.pid_wait();
-  lift.move(45);
-  //set_lift_position(45,100);
-  chassis.pid_drive_set(-4_in, 110);//not measured dont change without lucas diaz 
-  chassis.pid_wait();
-  lift.move(-45);
-  //set_lift_position(-45,100);*/
+chassis.pid_drive_set(4_in,40);
+chassis.pid_wait();*/
+
+chassis.pid_drive_set(21_in, 80, true);//20.5//23.5//22
+chassis.pid_wait_until(12_in);
+chassis.pid_speed_max_set(20);  // After driving 6 inches at 30 speed, the robot will go the remaining distance at DRIVE_SPEED
+chassis.pid_wait();
+
+matchload.set(false);
+pros::delay(250);
+
+lift.move(100);
+pros::delay(72);//60//65
+lift.move(0);
+
+chassis.pid_drive_set(-6_in,100); //127
+chassis.pid_wait_quick_chain();
+
+chassis.pid_drive_set(-10_in,100);
+chassis.pid_wait();
+
+chassis.pid_drive_set(-4_in,40);
+chassis.pid_wait();
+
+chassis.pid_turn_set(0_deg, 80); //100
+chassis.pid_wait_quick_chain();
+
+
+
+chassis.pid_drive_set(7_in,100);//7.1//7.6//100//8.6//8.3//7.5
+chassis.pid_wait_quick_chain();
+
+chassis.pid_turn_set(90_deg, 80); //100
+chassis.pid_wait_quick_chain();
+
+lift.move(127);
+pros::delay(620);//380//380//70//500//900//1500//500//530
+lift.move(0);
+chassis.pid_drive_set(7.7_in,100); //127//6.1
+chassis.pid_wait();
+
+lift.move(-70);//127//90
+pros::delay(350);//250//300
+lift.move(0);
+
+matchload.set(true);
+
   }

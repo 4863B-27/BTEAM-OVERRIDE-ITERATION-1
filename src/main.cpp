@@ -79,9 +79,10 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-      
+      {"skills\n\nskills" ,skills},
+    {"RightB\n\nright auton", Right_Blue}, 
      {"LeftB\n\nleft auton", Left_Blue},
-     {"RightB\n\nright auton", Right_Blue}, 
+     
      
       {"skills\n\nskills" ,skills},
       {"Do Nothing\n\nDo nothing", Do_Nothing},
