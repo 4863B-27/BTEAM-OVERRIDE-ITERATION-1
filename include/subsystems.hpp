@@ -16,7 +16,7 @@ inline pros::Motor clawlift(14, pros::v5::MotorGears::green);*/
 inline ez::Piston matchload('C', false);
 inline ez::Piston up('A', false);
 //inline ez::Piston doinker('B', false);
-inline pros::MotorGroup lift({-3, -4}); //leftor right first? i put right port first
+inline pros::MotorGroup lift({-2, -4}); //leftor right first? i put right port first//3
 inline pros::Motor intake(9, pros::v5::MotorGears::blue);
 
 

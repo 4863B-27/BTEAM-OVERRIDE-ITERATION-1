@@ -15,7 +15,7 @@ ez::Drive chassis(
     {1, -6, -20},  //need to put middle in   // Left Chassis Ports (negative port will reverse it!)
     {-7, 8, 10},  // Right Chassis Ports (negative port will reverse it!)
 
-    12,      // IMU Port (21)(11)
+    14,      // IMU Port (21)(11)
     3.25,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
     360);   // Wheel RPM = cartridge * (motor gear / wheel gear) 
 
@@ -79,16 +79,21 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-      {"skills\n\nskills" ,skills},
+    {"skills\n\nskills" ,skills},
+   ///////.
     {"RightB\n\nright auton", Right_Blue}, 
-     {"LeftB\n\nleft auton", Left_Blue},
+    //{"skills\n\nskills" ,skills},
+    {"LeftB\n\nleft auton", Left_Blue},
+     
+    
+    
      
      
-      {"skills\n\nskills" ,skills},
+      
       {"Do Nothing\n\nDo nothing", Do_Nothing},
       {"Drive\n\nDrive forward and come back", drive_example},
       {"Turn\n\nTurn 3 times.", turn_example},
-      {"skills\n\nskills" ,skills},
+      
       
       
       /*{"Drive and Turn\n\nDrive forward, turn, come back", drive_and_turn},

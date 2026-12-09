@@ -1,6 +1,6 @@
 #pragma once
 
-void Right_Blue(); //LUCAS AUTON
+void Right_Blue(); 
 void Left_Blue();
 void Do_Nothing();
 void default_constants();
