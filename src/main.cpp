@@ -12,10 +12,10 @@ pros::Controller controller2(pros::E_CONTROLLER_PARTNER);
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {1, -6, -20},  //need to put middle in   // Left Chassis Ports (negative port will reverse it!)
-    {-7, 8, 10},  // Right Chassis Ports (negative port will reverse it!)
+    {11, -6, -8},  // Left Chassis Ports (negative port will reverse it!)
+    {-7, 3, 10},  // Right Chassis Ports (negative port will reverse it!)
 
-    14,      // IMU Port (21)(11)
+    5,      // IMU Port (21)(11)(14)
     3.25,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
     360);   // Wheel RPM = cartridge * (motor gear / wheel gear) 
 
@@ -79,9 +79,11 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
+
+    {"RightB\n\nright auton", Right_Blue}, 
     {"skills\n\nskills" ,skills},
    ///////.
-    {"RightB\n\nright auton", Right_Blue}, 
+    
     //{"skills\n\nskills" ,skills},
     {"LeftB\n\nleft auton", Left_Blue},
      
@@ -328,17 +330,17 @@ if (power != 0) {
       lift.move(95);
     }
     else if(controller2.get_digital(DIGITAL_L2)){
-      lift.move(-90);
+      lift.move(-90); //90
     }
     else{
       lift.move_velocity(0);
     }
 
-    if(controller.get_digital(DIGITAL_R2)){
-      intake.move(127);
+    if(controller2.get_digital(DIGITAL_R2)){
+      intake.move(127); //90
     }
-    else if(controller.get_digital(DIGITAL_R1)){
-      intake.move(-127);
+    else if(controller2.get_digital(DIGITAL_R1)){
+      intake.move(-127); //90
     }
     else{
       intake.move_velocity(0);
@@ -368,9 +370,10 @@ if (power != 0) {
   doinker.set(!doinker.get());
 } */
 
- if (controller2.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) { //CHANGE TO LETTER BUTTON
+ if (controller2.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) { 
   up.set(!up.get());
  }
+
   if (controller2.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
   matchload.set(!matchload.get());
   }
